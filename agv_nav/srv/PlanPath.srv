@@ -1,0 +1,8 @@
+# 请求: 一次传入多个路点(需按顺序经过)
+geometry_msgs/PoseStamped[] waypoints
+---
+# 响应: 是否成功
+bool success
+string message
+# 规划出的完整路径(穿过所有路点的平滑路径)
+nav_msgs/Path path

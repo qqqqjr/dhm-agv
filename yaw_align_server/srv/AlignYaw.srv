@@ -1,0 +1,6 @@
+# 请求：目标偏航角（弧度）
+float64 target_yaw
+---
+# 响应
+bool success
+string message

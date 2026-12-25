@@ -1,0 +1,21 @@
+# 窄道居中跟随 Action
+# 触发条件: 机器人当前应在走廊口前方、大致朝向走廊方向
+
+# ---- Goal ----
+float64 corridor_dir      # 入口前还没看到墙时保持的航向(rad, map系); 传 0 表示用当前朝向
+float64 travel_distance   # 计划通行长度(m); <=0 表示一直走到两侧墙消失(到出口)为止
+string stop_on_barcode    # 非空: 行驶中扫到该条码内容立即停车并成功结束(出库找货用)
+---
+# ---- Result ----
+bool success
+string message            # exit_corridor / reached_distance / barcode_matched / timeout / too_close wall / canceled
+float64 distance_traveled # 本次 goal 实际行驶里程 m
+---
+# ---- Feedback ----
+uint8 STATE_APPROACH = 0   # 还没拟合到两侧墙, 入口接近/寻找中
+uint8 STATE_FOLLOWING = 1  # 墙线闭环居中行驶中
+uint8 state
+float64 distance_traveled  # 已行驶里程 m
+float32 e                  # 横偏 m (正=偏右, 需左转)
+float32 phi                # 航偏 rad
+string last_barcode        # 本次 goal 期间最近扫到的条码(无则空)

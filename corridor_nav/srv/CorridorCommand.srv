@@ -1,0 +1,23 @@
+# 窄道跟随控制指令 (供外部脚本 / 命令行一次性调用)
+#
+# 用法示例:
+#   ros2 run corridor_nav corridor_client.py stop
+#   ros2 run corridor_nav corridor_client.py resume
+#   ros2 run corridor_nav corridor_client.py status
+#
+# command 取值 (大小写不敏感):
+#   stop   / s   停车: 中断当前跟随, 进入手动暂停 (可 resume 续走或 back 倒车)
+#   resume / r   继续: 从暂停点继续前进剩余路程
+#   back   / b   后退: 从暂停点直线倒车回到窄道起点
+#   status / st  查询: 返回当前状态 / 已行驶距离 / 剩余距离
+#   quit   / q   停车并退出跟随节点
+string command
+---
+# 是否执行成功 (注意: 只代表指令被接受并执行, 不代表机器人已停稳)
+bool success
+# 执行结果说明; 失败时说明原因 (例如"当前状态 IDLE, 无需停车")
+string message
+# 执行后的状态机状态: IDLE / FOLLOWING / PAUSED_MANUAL / DONE
+string state
+# status 指令时填充的详细信息 (已行驶距离 / 最近 e,phi,margin), 其它指令为空
+string detail

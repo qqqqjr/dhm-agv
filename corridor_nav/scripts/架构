@@ -1,0 +1,2 @@
+终端1 ros2 run corridor_nav corridor_server_node.py  
+终端2 ros2 run corridor_nav corridor_client.py start 等等参数来运行

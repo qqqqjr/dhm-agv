@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>corridor_nav</name>
+  <version>0.0.1</version>
+  <description>窄道居中跟随包: 单 /scan 窄道跟随服务(后台线程+状态机), 命令式客户端(start/stop/resume/status/quit), 墙线拟合可视化与对中/微调流程</description>
+  <maintainer email="ztl@example.com">ztl</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>rosidl_default_generators</depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <depend>python3-numpy</depend>
+
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

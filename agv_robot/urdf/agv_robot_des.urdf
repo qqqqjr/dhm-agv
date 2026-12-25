@@ -1,0 +1,756 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="WR-AGV小车总装图.SLDASM">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.106205022754609 0.00222680983148527 0.504013072490023"
+        rpy="0 0 0" />
+      <mass
+        value="263.195552123427" />
+      <inertia
+        ixx="23.8305988281111"
+        ixy="0.00257285026464033"
+        ixz="-0.0276483856566358"
+        iyy="21.5558864205792"
+        iyz="0.00844025513959602"
+        izz="3.49109956020801" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="left_wheel">
+    <inertial>
+      <origin
+        xyz="-1.69725900001083E-10 -0.000824719706108201 -0.0381325833000463"
+        rpy="0 0 0" />
+      <mass
+        value="3.97983974443311" />
+      <inertia
+        ixx="0.0487198534860965"
+        ixy="-1.59238152868049E-11"
+        ixz="2.51699318870682E-12"
+        iyy="1.1158495317812"
+        iyz="-9.13865955437647E-07"
+        izz="1.16014163414629" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/left_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/left_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.0005 0.229 0.038"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_wheel" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_wheel">
+    <inertial>
+      <origin
+        xyz="1.69725788978781E-10 0.000824719706122856 -0.0381325833000463"
+        rpy="0 0 0" />
+      <mass
+        value="3.97983974443311" />
+      <inertia
+        ixx="0.0487198534860965"
+        ixy="-1.59241818596025E-11"
+        ixz="-2.51674808966058E-12"
+        iyy="1.1158495317812"
+        iyz="9.1386595543009E-07"
+        izz="1.16014163414628" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/right_wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/right_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.0005 -0.2298 0.038"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_wheel" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="camera1_link">
+    <inertial>
+      <origin
+        xyz="0.00289323350190437 0.000473732905425184 0.0042011829295171"
+        rpy="0 0 0" />
+      <mass
+        value="0.193822880615815" />
+      <inertia
+        ixx="0.00011015450697571"
+        ixy="-2.33684563545031E-07"
+        ixz="1.09336933580996E-07"
+        iyy="1.25315877370949E-05"
+        iyz="1.76216926325731E-07"
+        izz="0.000111861934663464" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/camera1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.529411764705882 0.549019607843137 0.549019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/camera1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera1_link_joint"
+    type="fixed">
+    <origin
+      xyz="0.39057 -0.00051515 0.451"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="camera1_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="camera2_link">
+    <inertial>
+      <origin
+        xyz="0.00715459469070039 -0.000159084408436261 0.000840500293807778"
+        rpy="0 0 0" />
+      <mass
+        value="0.151039900726261" />
+      <inertia
+        ixx="2.93616845815759E-05"
+        ixy="-2.4397526052203E-07"
+        ixz="-3.61224919668314E-07"
+        iyy="1.82502852652529E-05"
+        iyz="-1.35242186372632E-07"
+        izz="1.88067230017372E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/camera2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.529411764705882 0.549019607843137 0.549019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/camera2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera2_link_joint"
+    type="fixed">
+    <origin
+      xyz="0.37831 -0.08627 0.455"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="camera2_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="camera3_link">
+    <inertial>
+      <origin
+        xyz="0.00715601475790284 7.06103525165425E-05 -0.000840500293807778"
+        rpy="0 0 0" />
+      <mass
+        value="0.151039900726261" />
+      <inertia
+        ixx="2.93660186318206E-05"
+        ixy="1.06525963173678E-07"
+        ixz="3.59525125711176E-07"
+        iyy="1.82459512150084E-05"
+        iyz="-1.39698158708917E-07"
+        izz="1.88067230017371E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/camera3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.529411764705882 0.549019607843137 0.549019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/camera3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera3_link_joint"
+    type="fixed">
+    <origin
+      xyz="-0.3775 -0.0003 0.365"
+      rpy="0 0 -3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="camera3_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="wheel">
+    <inertial>
+      <origin
+        xyz="5.55111512312578E-17 0 -4.44089209850063E-16"
+        rpy="0 0 0" />
+      <mass
+        value="0.173068421623628" />
+      <inertia
+        ixx="3.06777957399359E-05"
+        ixy="4.90800326863368E-21"
+        ixz="-8.470329472543E-22"
+        iyy="5.72077937247863E-05"
+        iyz="-7.1356971334843E-20"
+        izz="3.06777957399359E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/wheel.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_joint"
+    type="fixed">
+    <origin
+      xyz="-0.2045 -0.248 0.1365"
+      rpy="1.5708 0 0.1616" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="camera5_link">
+    <inertial>
+      <origin
+        xyz="-0.0148439852420973 -0.000840500293807445 -7.0610352516487E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.151039900726261" />
+      <inertia
+        ixx="2.93660186318204E-05"
+        ixy="3.59525125711107E-07"
+        ixz="-1.06525963173671E-07"
+        iyy="1.8806723001737E-05"
+        iyz="1.39698158708913E-07"
+        izz="1.82459512150084E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/camera5_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.529411764705882 0.549019607843137 0.549019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/camera5_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera5_link_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0.001"
+      rpy="0 1.5708 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="camera5_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="lidar1_link">
+    <inertial>
+      <origin
+        xyz="2.46046547190681E-06 2.38776817367281E-05 -0.0173502821187294"
+        rpy="0 0 0" />
+      <mass
+        value="1.21597422275186" />
+      <inertia
+        ixx="0.000555558624094835"
+        ixy="-1.31596452634188E-07"
+        ixz="-4.74176483594641E-08"
+        iyy="0.000554295102727046"
+        iyz="-4.60165142156349E-07"
+        izz="0.000862651245616726" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/lidar1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.529411764705882 0.549019607843137 0.549019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/lidar1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lidar1_link_joint"
+    type="fixed">
+    <origin
+      xyz="0.365 0.250 0.154"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="lidar1_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="lidar2_link">
+    <inertial>
+      <origin
+        xyz="-5.61749896847985E-05 2.83848183046942E-05 0.0246085740627876"
+        rpy="0 0 0" />
+      <mass
+        value="0.799859116948654" />
+      <inertia
+        ixx="0.000296750781720351"
+        ixy="7.93738495357084E-07"
+        ixz="-1.03828218234754E-06"
+        iyy="0.000297920551890662"
+        iyz="5.24637416212927E-07"
+        izz="0.00026241230998631" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/lidar2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.529411764705882 0.549019607843137 0.549019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/lidar2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lidar2_link_joint"
+    type="fixed">
+    <origin
+      xyz="-0.365 -0.251 0.147"
+      rpy="0 0 -3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="lidar2_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="lift_rail">
+    <inertial>
+      <origin
+        xyz="-0.184635707897062 0.135695453519816 1.14770818278342"
+        rpy="0 0 0" />
+      <mass
+        value="8.49389038572175" />
+      <inertia
+        ixx="0.0954251573991995"
+        ixy="1.06316043629518E-05"
+        ixz="0.000263463504490262"
+        iyy="0.0342819397509587"
+        iyz="-3.13012957509652E-05"
+        izz="0.127937149877618" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/lift_rail.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/lift_rail.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lift_rail_joint"
+    type="prismatic">
+    <origin
+      xyz="0.188 -0.1525 0.27591"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="lift_rail" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.3"
+      upper="1.2"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="lift_rail2">
+    <inertial>
+      <origin
+        xyz="-0.0177945980733427 0.000627377995782386 1.15250861212373"
+        rpy="0 0 0" />
+      <mass
+        value="2.52012343120466" />
+      <inertia
+        ixx="0.00359470289392793"
+        ixy="4.09001370025107E-06"
+        ixz="4.59879621086351E-05"
+        iyy="0.00110844268543388"
+        iyz="-1.22890127430526E-05"
+        izz="0.00299705762078037" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/lift_rail2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0.55 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/lift_rail2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lift_rail2_joint"
+    type="prismatic">
+    <origin
+      xyz="-0.2025 0.38551 0.0989"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="lift_rail" />
+    <child
+      link="lift_rail2" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="0"
+      upper="0.51"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="camera_4">
+    <inertial>
+      <origin
+        xyz="0.0131483975264497 0 -2.74447131687339E-13"
+        rpy="0 0 0" />
+      <mass
+        value="0.0286486212888965" />
+      <inertia
+        ixx="8.35004131374402E-07"
+        ixy="4.12062726203724E-23"
+        ixz="-9.14475321157538E-21"
+        iyy="2.28462329568433E-06"
+        iyz="-3.14162407075514E-10"
+        izz="2.35085743312768E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/camera_4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.529411764705882 0.549019607843137 0.549019607843137 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://agv_robot/meshes/camera_4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera_4_joint"
+    type="fixed">
+    <origin
+      xyz="-0.0269999999999948 0 1.10783600894449"
+      rpy="0 0 0" />
+    <parent
+      link="lift_rail2" />
+    <child
+      link="camera_4" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="imu_link">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.03" />
+      <inertia
+        ixx="1e-5"
+        ixy="0"
+        ixz="0"
+        iyy="1e-5"
+        iyz="0"
+        izz="1e-5" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.04 0.04 0.04" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <box
+          size="0.04 0.04 0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="imu_link_joint"
+    type="fixed">
+    <origin
+      xyz="-0.10 0 0.0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="imu_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

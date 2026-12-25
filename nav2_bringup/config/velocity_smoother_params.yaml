@@ -1,0 +1,31 @@
+# velocity_smoother 速度平滑配置
+# 作用: 订阅 /cmd_vel(controller输出), 平滑限速后转发为 /cmd_vel_smoothed
+# 底盘控制器应订阅 /cmd_vel_smoothed
+velocity_smoother:
+  ros__parameters:
+    use_sim_time: False
+
+
+    # 反馈模式: OPEN_LOOP 开环(不需要里程计, 直接平滑输入)
+    feedback: "OPEN_LOOP"
+
+    # 最大/最小速度 (线速度x, y, 角速度z) 单位: m/s, m/s, rad/s
+    max_velocity: [0.6, 0.0, 1.0]
+    min_velocity: [-0.6, 0.0, -1.0]
+
+    # 最大加速度 (x, y, z) 单位: m/s², m/s², rad/s²
+    max_accel: [0.3, 0.0, 0.4]
+
+    # 最大减速度 (x, y, z) 单位: m/s², m/s², rad/s² (负值)
+    max_decel: [-0.45, 0.0, -0.4]
+
+    # 速度超时: 超过此时间收不到输入, 则输出0速度(停车)
+    velocity_timeout: 1.0
+
+    # 死区速度: 低于此值视为0 (避免微小的速度指令)
+    # 角速度死区必须 > 0, 否则上游的航向抖动会原样下发给底盘造成摆头
+    deadband_velocity: [0.01, 0.0, 0.05]
+
+    # 闭环模式需要的里程计(OPEN_LOOP 不用)
+    odom_topic: "odom"
+    odom_duration: 0.1

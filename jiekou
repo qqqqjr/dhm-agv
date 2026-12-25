@@ -1,0 +1,10 @@
+ros2 launch robot_mapping base.launch.py
+ros2 launch robot_mapping carto_b2_launch.py
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+ros2 launch robot_mapping mapsave_launch.py map_file_name:=1688
+
+ros2 launch auto_dock_vision dock_viz.launch.py 
+
+ros2 launch joy_ctrl_ros2 car_control.launch.py 
+
+ros2 launch agv_bringup dual_lidar_launch.py 

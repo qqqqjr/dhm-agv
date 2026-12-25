@@ -1,0 +1,7 @@
+# 请求：目标点（map 系，单位 m）
+float64 target_x
+float64 target_y
+---
+# 响应
+bool success
+string message

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>apriltag_ros</name>
+  <version>0.0.1</version>
+  <description>AprilTag 检测(纯 Python 实现) + 叠加可视化, 用于 AGV 起始点回环校正/重定位。</description>
+  <maintainer email="ztl@example.com">ztl</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>cv_bridge</depend>
+  <depend>python3-numpy</depend>
+  <depend>python3-opencv</depend>
+
+  <!-- 原库顶层依赖 loguru / matplotlib / scipy, 现均已改造为可选:
+       - loguru   -> 用标准库 logging 的等价实现 (_logger.py)
+       - matplotlib -> 延迟导入, 仅 debug:=true 调试可视化时需要
+       - scipy      -> 延迟导入, 仅 downsampling:=true 时需要
+       正常检测(默认参数)只依赖 OpenCV + NumPy -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,10 @@
+geometry_msgs/PoseStamped target
+---
+bool in_block
+geometry_msgs/PoseStamped nav_goal
+geometry_msgs/PoseStamped entry_pose
+geometry_msgs/PoseStamped exit_pose
+string block_id
+geometry_msgs/Point corridor_dir
+float32 approach_margin
+string slots_yaml

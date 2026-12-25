@@ -1,0 +1,23 @@
+# 导航控制指令 (供外部脚本 / 命令行一次性调用)
+#
+# 用法示例:
+#   ros2 run agv_nav nav2_planner_client.py /path/to/210.yaml stop
+#   ros2 run agv_nav nav2_planner_client.py /path/to/210.yaml resume
+#   ros2 run agv_nav nav2_planner_client.py /path/to/210.yaml status
+#
+# command 取值 (大小写不敏感):
+#   stop   / s   停车: 取消当前导航任务, 进入手动暂停 (障碍消失也不自动前进)
+#   resume / r   继续: 沿之前规划好的路径剩余段继续行驶 (不重新规划)
+#   status / st  查询: 返回当前状态 / 机器人位置 / 距终点距离
+#   quit   / q   停车并退出导航节点
+string command
+---
+# 是否执行成功 (注意: 只代表指令被接受并执行, 不代表机器人已停稳)
+bool success
+# 执行结果说明; 失败时说明原因 (例如"当前状态 IDLE, 无需停车")
+string message
+# 执行后的状态机状态: IDLE / ALIGNING / FOLLOWING / PAUSED_MANUAL /
+#                     PAUSED_OBSTACLE / DONE
+string state
+# status 指令时填充的详细信息 (位置 / 距终点距离等), 其它指令为空
+string detail

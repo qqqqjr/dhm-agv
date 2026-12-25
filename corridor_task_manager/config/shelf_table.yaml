@@ -1,0 +1,27 @@
+# 货架表 (Phase A 真源)
+# goal_adapter 与 禁区生成脚本共用此文件：
+#   - goal_adapter:      用 polygon 判定目标是否落方块内，并算"方形边缘"入口点
+#   - 禁区生成脚本:      用 polygon 生成 /keepout_points 点云喂 global_costmap
+#
+# 字段说明：
+#   blocks[].id           方块标识
+#   blocks[].polygon     方块多边形顶点 [(x,y), ...] (map系, 顺时针/逆时针均可)
+#   blocks[].corridor_dir 窄道方向单位向量 [dx, dy] (map系, 指向出窄道方向)
+#   blocks[].approach_margin  入口点相对方块边界的外移余量 (m)
+#   blocks[].boundary_eps     距边界 < 此值也视为"落方块内"(顶点/边界浮点兜底)
+#   blocks[].slots       uuid -> [x, y, yaw] 货位坐标(map系)，出库扫码校验用
+
+blocks:
+  - id: A1
+    polygon:
+      - [2.0, 0.0]
+      - [2.0, 4.0]
+      - [4.0, 4.0]
+      - [4.0, 0.0]
+    corridor_dir: [0.0, 1.0]     # 窄道沿 +y 方向
+    approach_margin: 0.5
+    boundary_eps: 0.05
+    slots:
+      uuid_001: [3.0, 1.0, 1.5708]
+      uuid_002: [3.0, 2.0, 1.5708]
+      uuid_003: [3.0, 3.0, 1.5708]

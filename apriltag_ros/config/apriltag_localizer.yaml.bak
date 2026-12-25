@@ -1,0 +1,93 @@
+# AprilTag 回环校正节点参数
+# 标有【必填】的项必须按你现场实测填写, 否则解算出的位姿不对。
+apriltag_localizer_node:
+  ros__parameters:
+    # ================= 话题 =================
+    image_topic: /ascamera/camera_publisher/rgb0/image
+    camera_info_topic: /ascamera/camera_publisher/rgb0/camera_info
+    depth_topic: /ascamera/camera_publisher/depth0/image_raw
+
+    # ================= 检测 =================
+    family: tag36h11
+    minarea: 400
+    target_tag_id: 0              # 起始点那张 tag 的 ID(实测是 0)
+    # 可选: 畸变系数(5 个元素)。camera_info 里 d 全 0(相机未标畸变)时可在此补上标定值,
+    # 消除 tag 偏离画面中心时的系统性偏差。全 0 = 无畸变(当前值)。
+    dist_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]                     #tag码的id
+
+    # ============ 【必填1】tag 物理边长(米) ============
+    # 打印之后必须用尺子量"整个黑白方块的外框边长", 不要相信打印设置里的数值。
+    # 这个值直接决定距离精度: 它错 1%, 距离就错 1%。
+    tag_size: 0.14                                                                   #打印的码的尺寸
+
+    # ============ 【必填2】tag 在 map 坐标系下的位姿 ============
+    # tag_position: tag 中心的坐标 (x, y, z)
+    # tag_yaw     : tag 绕 map z 轴的偏航角(弧度), 即 tag 正面法线所指的水平方向
+    #   参考: 若 tag 贴在 +x 方向的墙上、正面朝 -x, 则 tag_yaw = 3.14159
+    tag_position: [3.7044, -0.3748, 0.5]
+    tag_yaw: 0.096446
+
+    # tag 绕【自身法线】的安装角(弧度)。贴墙的 tag 法线是水平的, 这个绕法线的转角
+    # 无法被 tag_yaw(绕 map z 轴)吸收, 不一起解出来会让位姿整体错 90°
+    # (日志特征: tilt 恒为 1.0 即 57°, 位置偏 ≈tag距离)。
+    # 默认 auto=true: 节点自己 4 选 1 解出来, 结果显示在日志 inplane= 里。
+    # 需要时可关掉 auto, 手动填标定后的值。
+    tag_inplane_auto: true
+    tag_inplane: 0.0
+
+    # ============ 【必填3】相机相对 base_link 的安装位姿 ============
+    # 位置: 相机光心在 base_link 下的坐标(米), x前 y左 z上
+    # 姿态: 前视水平安装的相机, ROS 标准光学帧约定即 roll=-90° pitch=0 yaw=-90°,
+    #       一般不需要改这三个角度; 若相机装歪了再微调 cam_pitch(俯仰)。
+    cam_x: 0.43                    # 相机光心到两轮轴中点(米)。测试车实测 0.43, 实体车 0.30
+    cam_y: 0.0
+    cam_z: 0.40                                                                       # 离地高度 512.5mm
+    cam_roll: -1.5708
+    cam_pitch: 0.0
+    cam_yaw: -1.5708
+
+    # ============ 起始点理想位姿(校正的参照基准) ============
+    # 一般就是 SLAM 地图原点, 保持 0 即可。
+    home_x: 3.9259
+    home_y: 0.8740
+    home_yaw: -1.733562
+
+    # ================= 深度校验 =================
+    # 用深度图实测距离比对 PnP 结果, 剔除镜像假解。
+    use_depth_check: true
+    depth_scale: 1000.0           # 深度 16UC1 单位为毫米 -> 米, 故除以 1000
+    depth_tolerance: 0.25         # 允许的偏差(米), 过大会漏掉假解, 过小会误杀真解
+
+    # ================= 校正输出 =================
+    map_frame: map                # 必须与 amcl.yaml 的 global_frame_id 一致
+    initialpose_topic: /initialpose
+    publish_initialpose: true     # 关闭则只发布观测话题, 不动 AMCL(便于调试)
+    position_variance: 0.0004     # 2cm 标准差 -> 方差
+    yaw_variance: 0.0003          # 约 1 度
+    max_align_error: 1.5          # 离起始点超过该距离(米)就拒绝校正, 防止误校正炸定位                   #校正的最大距离
+
+    # ================= 自动校正 =================
+    # 开启后: 只要检测到 tag 且位姿离 home 不超过 max_align_error, 就自动校正,
+    # 无需上层调用 relocalize 服务。带冷却时间, 防止连续触发。
+    # 建议: 标定验证通过、且确认不会在非校正点误检到 tag 后再打开。
+    auto_correct: false
+    auto_correct_cooldown: 5.0    # 两次自动校正之间的最小间隔(秒)
+
+    # 选解锁定阈值: 本帧的解与上一帧几乎一致(说明车没动)时, 沿用上一帧选中的解,
+    # 避免"车没动、两次校正结果却不同"的跳变。调大=更稳但响应慢, 调小=更灵敏。
+    lock_threshold: 0.10
+    reproj_tol: 0.0
+    max_reproj: 3.0
+
+    # 镜像假解硬拒绝: map->base_link 姿态"不平"(横滚/俯仰)超过该角(弧度)就丢弃。
+    # 平面 tag 的 PnP 恒有真解 + 镜像假解两个候选, 假解会给出完全错误的位置和角度。
+    # 选择主要靠"tilt 小者优先"(见 _solve_pose), 这里只是兜底的垃圾解保护。
+    # ⚠ 不要设太小: 若相机实际有安装俯仰/横滚, 真解的 tilt 也会偏大(等于那个角度),
+    #   设太小会把真解一起丢掉(表现为一直"位姿解算失败")。0.60≈34° 是安全值。
+    max_tilt: 0.60
+
+    # AMCL 先验权重, 仅用于两个候选解"平局"时裁决。
+    # ⚠ 不要调大: 它是米制距离, 给到 0.5 就会压过所有物理判据, 变成"哪个解离 AMCL
+    #   近就选哪个"; 而 AMCL 正是要被校正的对象 -> 校正形同虚设, 只是把 AMCL 的
+    #   偏差原样抄回来(表现为"校正后位姿跟校正前几乎一样")。0.05 或更小即可。
+    amcl_prior_weight: 0.05

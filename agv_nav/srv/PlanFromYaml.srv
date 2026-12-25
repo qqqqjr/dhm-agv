@@ -1,0 +1,8 @@
+# 请求: 传入路点 yaml 文件路径
+string yaml_path
+---
+# 响应: 是否成功
+bool success
+string message
+# 规划出的完整路径 (Nav2 生成, 穿过所有路点)
+nav_msgs/Path path

@@ -1,0 +1,55 @@
+/ros2_laser_scan_merger:
+  ros__parameters:
+    flip1: false
+    flip2: false
+    inverse1: false
+    inverse2: false
+    # 前雷达 ydlidar, 装在车左前方(y>0 为左), 扫描口朝前
+    laser1Alpha: 0.0
+    laser1AngleMax: 150.0
+    laser1AngleMin: -60.0
+    laser1B: 0
+    laser1G: 255
+    laser1R: 0
+    laser1XOff: 0.365
+    laser1YOff: 0.250
+    laser1ZOff: 0.154
+    # 后雷达 lslidar, 装在车右后方(y<0 为右), 扫描口朝后
+    laser2Alpha: -180.0
+    laser2AngleMin: -95.0
+    laser2AngleMax: 160.0
+    laser2B: 255
+    laser2G: 0
+    laser2R: 0
+    laser2XOff: -0.365
+    laser2YOff: -0.251
+    laser2ZOff: 0.147
+    pointCloudTopic: cloud_in
+    pointCloutFrameId: laser
+    scanTopic1: /scan1
+    scanTopic2: /scan2
+    show1: true
+    show2: true
+    use_sim_time: false
+
+/pointcloud_to_laserscan:
+  ros__parameters:
+    angle_increment: 0.0087
+    angle_max: 3.14
+    angle_min: -3.14
+    inf_epsilon: 1.0
+    max_height: 0.3
+    min_height: 0.05
+    qos_overrides:
+      /parameter_events:
+        publisher:
+          depth: 1000
+          reliability: best_effort
+    queue_size: 10
+    range_max: 30.0
+    range_min: 0.15
+    scan_time: 0.1
+    target_frame: base_link
+    transform_tolerance: 0.05
+    use_inf: false
+    use_sim_time: false

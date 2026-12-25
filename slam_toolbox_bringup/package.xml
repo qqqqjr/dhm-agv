@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>slam_toolbox_bringup</name>
+  <version>0.0.0</version>
+  <description>slam_toolbox 建图、保存、定位一键启动</description>
+  <maintainer email="ztl@todo.todo">ztl</maintainer>
+  <license>TODO</license>
+
+  <depend>slam_toolbox</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

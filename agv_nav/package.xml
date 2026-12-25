@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>agv_nav</name>
+  <version>0.0.1</version>
+  <description>AGV 全局路径规划包: 通过服务一次传入多个路点, 调用 Nav2 多点规划, 发布 /path 查看效果</description>
+  <maintainer email="ztl@example.com">ztl</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>rosidl_default_generators</depend>
+
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

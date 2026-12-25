@@ -1,0 +1,10 @@
+# 触发窄道跟随机: 机器人当前应在走廊口前方、大致朝向走廊方向
+# corridor_dir: 入口前还没看到墙时, 保持的航向(rad); 传 0 表示用当前朝向
+# travel_distance: 计划通行长度(m); <=0 表示一直走到两侧墙消失(到出口)为止
+float64 corridor_dir
+float64 travel_distance
+bool reverse
+---
+bool success
+string message
+float64 distance_traveled

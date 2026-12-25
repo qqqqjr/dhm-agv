@@ -1,0 +1,64 @@
+<root BTCPP_format="4" >
+    <!-- 窄道/boxio 任务编排主树
+         SetTask 读任务队列 -> ForEach 遍历每个任务:
+           AdaptGoal   调 /adapt_goal 服务，把原始目标预处理成
+                       nav_goal(方形边缘入口) + exit_goal(出窄道点) + in_block
+           GoToPose    用 nav_goal 调 nav2 NavigateToPose 到入口
+           IsInBlock   若 in_block:
+             FollowCorridor  调 /follow_corridor 服务进窄道(居中爬行)
+             GoToPose        用 exit_goal 出窄道后继续
+           开放区(in_block=false) 则跳过窄道分支，仅 GoToPose 到原目标 -->
+    <BehaviorTree ID="MainTree">
+        <Sequence name="corridor_task_seq">
+            <SetTask name="set_tasks" task_list="{task_list}" task_targets="{task_targets}" />
+            <ForEachTask name="for_each_task" value="{task}" items="{task_list}">
+                <Sequence name="per_task">
+                    <AdaptGoal name="adapt" task="{task}" task_targets="{task_targets}"
+                               nav_goal="{nav_goal}" exit_goal="{exit_goal}" in_block="{in_block}"
+                               corridor_heading="{corridor_heading}" block_id="{block_id}"
+                               approach_margin="{approach_margin}" />
+                    <GoToPose name="nav_to_entrance" goal="{nav_goal}" />
+                    <Sequence name="narrow_aisle_branch">
+                        <IsInBlock name="check_in_block" cond="{in_block}" />
+                        <FollowCorridor name="follow" corridor_heading="{corridor_heading}"
+                                        travel_distance="0.0" reverse="false" />
+                        <GoToPose name="nav_to_exit" goal="{exit_goal}" />
+                    </Sequence>
+                </Sequence>
+            </ForEachTask>
+        </Sequence>
+    </BehaviorTree>
+
+    <!-- Description of Node Models (used by Groot2) -->
+    <TreeNodesModel>
+        <Action ID="SetTask">
+            <output_port name="task_list"/>
+            <output_port name="task_targets"/>
+        </Action>
+        <Control ID="ForEachTask">
+            <input_port name="items"/>
+            <output_port name="value"/>
+        </Control>
+        <Action ID="AdaptGoal">
+            <input_port name="task"/>
+            <input_port name="task_targets"/>
+            <output_port name="nav_goal"/>
+            <output_port name="exit_goal"/>
+            <output_port name="in_block"/>
+            <output_port name="corridor_heading"/>
+            <output_port name="block_id"/>
+            <output_port name="approach_margin"/>
+        </Action>
+        <Action ID="GoToPose">
+            <input_port name="goal"/>
+        </Action>
+        <Action ID="FollowCorridor">
+            <input_port name="corridor_heading"/>
+            <input_port name="travel_distance"/>
+            <input_port name="reverse"/>
+        </Action>
+        <Condition ID="IsInBlock">
+            <input_port name="cond"/>
+        </Condition>
+    </TreeNodesModel>
+</root>

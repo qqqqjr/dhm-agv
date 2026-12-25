@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>agv_bringup</name>
+  <version>0.1.0</version>
+  <description>AGV 开机自启聚合 launch 包：聚合 robot_mapping/base.launch.py 与 joy_ctrl_ros2/car_control.launch.py</description>
+  <maintainer email="ztl@todo.todo">ztl</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <!-- <exec_depend>robot_mapping</exec_depend>
+  <exec_depend>joy_ctrl_ros2</exec_depend>
+  <exec_depend>lslidar_driver</exec_depend>
+  <exec_depend>ydlidar_ros2_driver</exec_depend> -->
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

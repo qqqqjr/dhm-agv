@@ -1,0 +1,7 @@
+# 任务队列：任务名 -> [x, y, theta] 原始目标(可能落在货架方块内)
+#   - 落方块内  -> goal_adapter 预处理成"方形边缘入口点 + 窄道参数"，走 nav -> corridor -> nav 出窄道
+#   - 开放区    -> 直通 nav2 到原目标
+# 由 corridor_task_manager BT 的 SetTask 节点读入黑板 {task_list}/{task_targets}。
+
+pick_uuid_002: [3.0, 2.0, 1.5708]   # 落在 A1 内 -> 触发窄道(出库场景)
+open_spot:    [1.0, 2.0, 0.0]        # 开放区 -> 直通 nav2

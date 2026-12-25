@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+    <name>joy_ctrl_ros2</name>
+    <version>0.1.0</version>
+    <description>The joy_ctrl_ros2 package: joystick remote control nodes for AGV / turtlebot migrated from ROS1</description>
+
+    <maintainer email="ycz@todo.todo">ycz</maintainer>
+    <license>BSD-3-Clause</license>
+
+    <buildtool_depend>ament_cmake</buildtool_depend>
+    <buildtool_depend>ament_cmake_python</buildtool_depend>
+
+    <depend>rclcpp</depend>
+    <depend>rclpy</depend>
+    <depend>sensor_msgs</depend>
+    <depend>geometry_msgs</depend>
+    <depend>launch</depend>
+    <depend>launch_ros</depend>
+
+    <exec_depend>joy</exec_depend>
+    <exec_depend>turtlesim</exec_depend>
+    <exec_depend>turtlebot3_gazebo</exec_depend>
+
+    <test_depend>ament_lint_auto</test_depend>
+    <test_depend>ament_lint_common</test_depend>
+
+    <export>
+        <build_type>ament_cmake</build_type>
+    </export>
+</package>

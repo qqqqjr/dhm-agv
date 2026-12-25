@@ -1,0 +1,27 @@
+[Unit]
+# AGV 开机自启服务：聚合启动 robot_mapping/base.launch.py 与 joy_ctrl_ros2/car_control.launch.py
+# 依赖网络就绪后再启动
+Description=AGV bringup auto-start
+After=network.target
+
+[Service]
+# 以 ztl 用户运行（串口/设备权限通常需要普通用户）
+User=ztl
+Type=simple
+# 工作目录设为 workspace，便于相对路径
+WorkingDirectory=/home/ztl/agv_robot
+# 关键：必须开启新进程组，systemd 才能通过 SIGTERM 终止整个 launch 进程树
+KillMode=control-group
+# launch 进程被终止时，向整个进程组发信号
+TimeoutStopSec=10
+# 可选的日志输出方式：
+#   留空则输出到 journald，可用 journalctl -u agv_bringup 查看
+ExecStart=/bin/bash /home/ztl/agv_robot/src/agv_bringup/scripts/start_agv.sh
+
+# 如需崩溃自动重启（用户表示暂不需要，故用 on-failure 兜底，崩溃时重启）
+Restart=on-failure
+RestartSec=3
+
+[Install]
+# 多用户模式开机自启
+WantedBy=multi-user.target
